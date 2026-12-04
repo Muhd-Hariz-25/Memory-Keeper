@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Keeper | Your journal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <%- include('partials/style.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar.ejs') %>
+
+    <main>
+        <section class="content-wrapper">
+            <div class="home-heading">
+                <p class="eyebrow">Your personal journal</p>
+                <h1>Keep the moments that matter.</h1>
+                <p>A home for the little things you want to remember.</p>
+            </div>
+
+            <form action="/" method="post" class="filter-card">
+                <div class="row align-items-end g-3">
+                    <div class="col-12 col-sm-8 col-md-6">
+                        <label for="mood" class="form-label">Browse by mood</label>
+                        <select class="form-select" id="mood" name="mood" required>
+                            <% ['All', 'Excited', 'Angry', 'Sad', 'Calm'].forEach(function(mood) { %>
+                                <option value="<%= mood %>" <%= selectedMood === mood ? 'selected' : '' %>><%= mood %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <div class="col-12 col-sm-auto">
+                        <button type="submit" class="btn btn-primary w-100">Filter memories</button>
+                    </div>
+                </div>
+            </form>
+
+            <% if (memories.length > 0) { %>
+                <div class="memory-list">
+                    <% memories.forEach(function(memory) { %>
+                        <article class="card mb-4 journal-card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="<%= memory.imageName %>" class="journal-image"
+                                         alt="Image for <%= memory.title %>" loading="lazy">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h2 class="card-title h3"><%= memory.title %></h2>
+                                        <div class="memory-meta">
+                                            <span>Memory #<%= memory.id %></span>
+                                            <span class="mood-badge"><%= memory.mood %></span>
+                                        </div>
+                                        <p class="memory-details"><%= memory.details %></p>
+                                        <div class="memory-actions">
+                                            <a href="/memories/<%= memory.id %>/update">Edit memory</a>
+                                            <a href="/memories/<%= memory.id %>/delete"
+                                               onclick="return confirm('Delete this memory?')">Delete</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    <% }); %>
+                </div>
+                <footer class="text-center text-secondary py-3">
+                    That is all for now. <a href="/addMemory">Add another memory</a>
+                </footer>
+            <% } else { %>
+                <div class="form-card text-center">
+                    <h2 class="h4">No memories found</h2>
+                    <p class="text-secondary mb-3">Try another mood, or add a new moment to your journal.</p>
+                    <a class="btn btn-primary" href="/addMemory">Add a memory</a>
+                </div>
+            <% } %>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update a memory | Memory Keeper</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <%- include('partials/style.ejs') %>
+</head>
+<body>
+    <%- include('partials/navbar.ejs') %>
+
+    <main class="container page-shell">
+        <div class="page-heading">
+            <p class="eyebrow">Keep the story up to date</p>
+            <h1>Update your memory</h1>
+            <p>Edit the details below, or leave the image fields empty to keep the current image.</p>
+        </div>
+
+        <form action="/memories/<%= updateMemory.id %>/update" method="post" enctype="multipart/form-data" class="form-card">
+            <% if (error) { %>
+                <div class="alert alert-danger" role="alert"><%= error %></div>
+            <% } %>
+
+            <div class="mb-4">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control" id="title" name="title" maxlength="120"
+                       value="<%= updateMemory.title %>" required>
+            </div>
+
+            <div class="mb-4">
+                <label for="mood" class="form-label">Mood</label>
+                <select class="form-select" id="mood" name="mood" required>
+                    <% ['Excited', 'Angry', 'Sad', 'Calm'].forEach(function(mood) { %>
+                        <option value="<%= mood %>" <%= updateMemory.mood === mood ? 'selected' : '' %>><%= mood %></option>
+                    <% }); %>
+                </select>
+            </div>
+
+            <fieldset class="mb-4">
+                <legend class="form-label">Update image <span class="optional-label">(optional)</span></legend>
+                <div class="current-image">
+                    <img src="<%= updateMemory.imageName %>" alt="Current memory image">
+                    <span>Current image</span>
+                </div>
+                <label for="imageName" class="form-label">Replace with an image link</label>
+                <input type="url" class="form-control" id="imageName" name="imageName"
+                       placeholder="https://example.com/image.jpg"
+                       value="<%= /^https?:\/\//i.test(updateMemory.imageName) ? updateMemory.imageName : '' %>">
+                <div class="form-text copyright-note">
+                    Please only use images you own or have permission to use. Respect copyright.
+                </div>
+
+                <div class="image-or-divider"><span>or upload a file</span></div>
+                <label for="imageFile" class="form-label">Choose an image from your device</label>
+                <input type="file" class="form-control" id="imageFile" name="imageFile"
+                       accept="image/jpeg,image/png,image/gif,image/webp">
+                <div class="form-text">JPG, PNG, GIF, or WEBP. Maximum file size: 5 MB. An upload replaces the link.</div>
+            </fieldset>
+
+            <div class="mb-4">
+                <label for="details" class="form-label">Memory details</label>
+                <textarea class="form-control" id="details" name="details" rows="6" required><%= updateMemory.details %></textarea>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline-secondary" href="/">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save changes</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
